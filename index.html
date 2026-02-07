@@ -1,0 +1,294 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Quiz 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* 🌸 BASIC STYLE */
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  text-align:center;
+  background:linear-gradient(135deg,#ffb6c1,#ffc0cb);
+  color:#800020;
+  overflow-x:hidden;
+}
+section{
+  display:none;
+  padding:20px;
+  animation:fadeSlide .6s ease;
+}
+h1,h2{margin:10px}
+
+/* ✨ BUTTONS */
+button{
+  padding:12px 24px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 25px rgba(255,77,109,.6);
+}
+input{
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+}
+
+/* 🌙 DARK MODE */
+body.dark{
+  background:linear-gradient(135deg,#0d001a,#1a0033);
+  color:#ffd9ec;
+}
+body.dark button{background:#b30059}
+
+/* 🖼️ GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+}
+.gallery img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+/* ❓ QUIZ */
+.option{display:block;width:80%;margin:10px auto}
+#timer{font-size:20px}
+
+/* 💓 CORRECT ANSWER */
+.correct{
+  background:#ff85a2!important;
+  animation:pulse .4s ease;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* 🌸 PAGE TRANSITION */
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* 💖 FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:.7;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:.8}
+  100%{transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+</style>
+@media print{
+  button{
+    display:none;
+  }
+  body{
+    background:white;
+    color:black;
+  }
+}
+
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD SCREEN -->
+<section id="unlock" style="display:block">
+  <h1>🔒 Secret Love Gate 🔒</h1>
+  <p>which year I wanna marry you? 💕</p>
+  <input id="unlockInput" placeholder="Type answer">
+  <p id="hint" style="display:none;font-weight:bold;color:#b30059"></p>
+  <br>
+  <button onclick="unlockQuiz()">Unlock 💖</button>
+</section>
+
+<!-- 🖼️ PHOTOS -->
+<section id="photos">
+  <h1>📸 Our Memories 💕</h1>
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+    <img src="photo4.jpg">
+    <img src="photo5.jpg">
+    <img src="photo6.jpg">
+    <img src="photo7.jpg">
+    <img src="photo8.jpg">
+    <img src="photo10.jpg">
+    <img src="photo11.jpg">
+    <img src="photo12.jpg">
+    <img src="photo13.jpg">
+    <img src="photo14.jpg">
+    <img src="photo15.jpg">
+    <img src="photo16.jpg">
+    <img src="photo17.jpg">
+    <img src="photo18.jpg">
+    <img src="photo19.jpg">
+    <img src="photo20.jpg">
+  </div>
+  <button onclick="goIntro()">Continue 💘</button>
+</section>
+
+<!-- 🎀 INTRO -->
+<section id="intro">
+  <h1>Valentine Quiz 💘</h1>
+  <button onclick="startQuiz()">Start Quiz</button>
+  <button onclick="toggleTheme()">🌙 Night Mode</button>
+</section>
+
+<!-- ❓ QUIZ -->
+<section id="quiz">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <p id="timer"></p>
+</section>
+
+<!-- 📜 CERTIFICATE -->
+<section id="certificate">
+  <h1>💖 Certificate of Love 💖</h1>
+  <p>Name: <b>ABHISHEK KUMAR PRAJAPATHI💕</b></p>
+  <p>Score: <b><span id="cscore"></span>/10</b></p>
+  <p>No matter the score, you own my heart 💖</p>
+  <button onclick="window.print()">Download Certificate 📄</button>
+</section>
+
+<audio id="music" src="lover.mp3" loop></audio>
+
+<script>
+/* 🔐 CUSTOMIZE PASSWORD HERE */
+const SECRET_ANSWER = "2032";
+const PASSWORD_HINT = "💡 Hint: as soon as possible";
+let attempts = 0;
+
+/* ❓ CUSTOMIZE QUESTIONS HERE */
+const questions = [
+ { q:"my fav thing to do with you", o:["sleeping","cooking","talking","eating"], a:"eating" },
+ { q:"Our special day?", o:["19/10","17/10","28/10","Today"], a:"19/10" },
+ { q:"What do I love most?", o:["Food","Sleep","You","Movies"], a:"You" },
+ { q:"the 1st place we went to eat?", o:["Mandi","kfc","bk","red velvet"], a:"bk" },
+ { q:"our 1st place we went together?", o:["21/06","22/06","21/07","22/07"], a:"22/07" },
+ { q:"What type of surprise I love the most", o:["eating together with my fav food","chocolates","cute things","unknown planning trips"], a:"eating together" },
+ { q:"the place I,do love to go?", o:["Beach","jungles","Home","Mountains"], a:"beach" },
+ { q:"I prefer?", o:["Calls","Texts","sleeping","None"], a:"sleeping" },
+ { q:"which person of you I met 1st?", o:["caring","comedy","angry","understanding"], a:"understanding" },
+ { q:"Do I love you?", o:["Yes","Maybe","Forever","Always"], a:"Always" }
+];
+
+let index = 0, score = 0, time = 10, interval;
+
+/* 💕 FLOATING HEARTS */
+function createHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = "💖";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.animationDuration = (4+Math.random()*3) + "s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(createHeart, 900);
+
+/* 🔓 UNLOCK QUIZ */
+function unlockQuiz(){
+  const v = unlockInput.value.toLowerCase();
+  attempts++;
+  if(v === SECRET_ANSWER){
+    unlock.style.display="none";
+    photos.style.display="block";
+    music.play();
+  }else{
+    if(attempts >= 2){
+      hint.textContent = PASSWORD_HINT;
+      hint.style.display = "block";
+    }
+    alert("Wrong answer 💔");
+  }
+}
+
+function goIntro(){
+  photos.style.display="none";
+  intro.style.display="block";
+}
+
+function startQuiz(){
+  intro.style.display="none";
+  quiz.style.display="block";
+  showQuestion();
+}
+
+/* ⏱️ QUIZ LOGIC */
+function showQuestion(){
+  clearInterval(interval);
+  time = 10; /* ⏱️ CHANGE TIME HERE */
+  timer.textContent = "⏱️ " + time;
+  question.textContent = questions[index].q;
+  options.innerHTML = "";
+
+  questions[index].o.forEach(opt=>{
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.className = "option";
+    btn.onclick = ()=>checkAnswer(opt,btn);
+    options.appendChild(btn);
+  });
+
+  interval = setInterval(()=>{
+    time--;
+    timer.textContent = "⏱️ " + time;
+    if(time <= 0){
+      clearInterval(interval);
+      next();
+    }
+  },1000);
+}
+
+function checkAnswer(opt,btn){
+  clearInterval(interval);
+  if(opt === questions[index].a){
+    score++;
+    btn.classList.add("correct");
+  }
+  next();
+}
+
+function next(){
+  index++;
+  if(index < questions.length) showQuestion();
+  else endQuiz();
+}
+
+function endQuiz(){
+  quiz.style.display="none";
+  certificate.style.display="block";
+  cscore.textContent = score;
+}
+
+/* 🌙 DARK MODE */
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
+
